@@ -56,7 +56,7 @@ const blocker = () => {
   });
 
   letterButtons.forEach((button) => {
-    button.disabled.true;
+    button.disabled = true;
   });
   newGameContainer.classList.remove("hide");
 };
@@ -205,3 +205,15 @@ const drawMan = (count) => {
 
 newGameButton.addEventListener("click", initializer);
 window.onload = initializer;
+
+/* Keyboard support: use A-Z while a round is active. */
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!/^[a-z]$/i.test(event.key)) return;
+  const button = [...document.querySelectorAll(".letters")].find(
+    (item) => item.innerText === event.key.toUpperCase() && !item.disabled
+  );
+  if (button && !letterContainer.classList.contains("hide") && newGameContainer.classList.contains("hide")) {
+    button.click();
+  }
+});
